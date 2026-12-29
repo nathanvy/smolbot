@@ -1,5 +1,5 @@
 # --- Builder stage --------------------------------------------------------
-FROM golang:1.24-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 RUN addgroup -S app && adduser -S -G app app
 
@@ -15,7 +15,7 @@ RUN apk add --no-cache make \
  && make release
 
 # --- Final stage ----------------------------------------------------------
-FROM alpine:3.18
+FROM alpine:3.25
 
 RUN addgroup -S app && adduser -S -G app app
 
